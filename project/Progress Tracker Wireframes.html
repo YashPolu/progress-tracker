@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress Tracker — Wireframes</title>
+<style>
+/* ===== Shared low-fi wireframe styles ===== */
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Caveat:wght@400;500;700&display=swap');
+
+:root{
+  --ink:#262320;
+  --paper:#f6f3ec;
+  --line:#2a2724;
+  --soft:#bdb6a8;
+  --muted:#8c867a;
+  --accent:#e8643c;       /* warm fitness orange */
+  --accent-2:#3b7a8c;     /* dusty teal (secondary metric) */
+  --hi:rgba(255,212,74,.55); /* highlighter */
+  --card:#fffdf8;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:'Gaegu',system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  background-image:radial-gradient(var(--soft) 0.9px, transparent 0.9px);
+  background-size:22px 22px;
+  font-size:17px;
+  line-height:1.35;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* canvas that holds frames */
+.canvas{padding:34px 40px 90px;max-width:1240px;margin:0 auto}
+.dir-head{margin:0 0 6px}
+.dir-head h1{font-size:30px;margin:0 0 2px;letter-spacing:.3px}
+.dir-head p{margin:0;color:var(--muted);font-size:18px;max-width:760px}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 26px}
+.tag{font-size:14px;border:1.5px solid var(--line);border-radius:140px 18px 130px 18px/18px 130px 18px 140px;padding:3px 12px;background:var(--card)}
+.tag.on{background:var(--hi);border-color:var(--ink)}
+
+/* frame shells */
+.stage{display:flex;flex-wrap:wrap;gap:46px;align-items:flex-start}
+.frame{background:var(--card);border:2.5px solid var(--line);position:relative;
+  border-radius:14px 12px 16px 12px;box-shadow:5px 6px 0 rgba(42,39,36,.12)}
+.frame--desktop{width:1040px;max-width:100%}
+.frame--phone{width:330px;flex:0 0 auto}
+.winbar{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:2px solid var(--line)}
+.winbar i{width:11px;height:11px;border-radius:50%;border:1.6px solid var(--line);display:block}
+.winbar .wtitle{font-size:14px;color:var(--muted);margin-left:8px;white-space:nowrap}
+.statusbar{display:flex;justify-content:space-between;padding:7px 16px 3px;font-size:13px;color:var(--muted)}
+
+/* generic sketch building blocks */
+.sk{border:2px solid var(--line);border-radius:130px 14px 120px 14px/14px 120px 14px 130px;background:var(--card)}
+.card{border:2px solid var(--line);border-radius:12px 10px 14px 10px;background:var(--card);padding:12px 13px;position:relative}
+.card.alt{background:#fffaf2}
+.grid{display:grid;gap:12px}
+.row{display:flex;gap:12px}
+.col{display:flex;flex-direction:column;gap:12px}
+.wrap{flex-wrap:wrap}
+.between{justify-content:space-between}
+.center{align-items:center}
+.gap6{gap:6px}.gap8{gap:8px}.gap16{gap:16px}.gap20{gap:20px}
+.grow{flex:1}
+
+/* type helpers */
+.k{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.big{font-size:34px;font-weight:700;line-height:1.08}
+.huge{font-size:46px;font-weight:700;line-height:1}
+.dim{color:var(--muted)}
+.up{color:var(--accent);font-weight:700}
+.down{color:var(--accent-2);font-weight:700}
+.b{font-weight:700}
+.center-t{text-align:center}
+
+/* controls */
+.btn{font-family:inherit;font-size:15px;border:2px solid var(--line);background:var(--card);
+  border-radius:120px 14px 110px 14px/14px 110px 14px 120px;padding:5px 14px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.btn.fill{background:var(--accent);color:#fff;border-color:var(--ink)}
+.btn.ghost{border-style:dashed;color:var(--muted)}
+.chip{font-size:14px;border:1.8px solid var(--line);border-radius:120px;padding:2px 11px;background:var(--card);display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--paper)}
+.chip .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:120px;overflow:hidden}
+.seg span{padding:3px 12px;font-size:14px;border-right:2px solid var(--line);cursor:pointer}
+.seg span:last-child{border-right:0}
+.seg span.on{background:var(--ink);color:var(--paper)}
+.field{border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff;display:flex;align-items:center;justify-content:space-between;font-size:15px}
+
+/* nav */
+.lrail{display:flex;flex-direction:column;gap:14px;align-items:center;padding:14px 0}
+.lrail .ic{width:38px;height:38px;border:2px solid var(--line);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;background:var(--card)}
+.lrail .ic.on{background:var(--accent);color:#fff}
+.tabbar{display:flex;justify-content:space-around;padding:9px 6px;border-top:2px solid var(--line)}
+.tabbar .ti{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted)}
+.tabbar .ti.on{color:var(--accent)}
+.tabbar .ti b{font-size:18px;line-height:1}
+
+/* placeholder image (crossed box) */
+.ph{position:relative;border:2px dashed var(--line);border-radius:8px;background:
+  linear-gradient(to top right, transparent calc(50% - 1.1px), var(--soft) calc(50% - 1.1px), var(--soft) calc(50% + 1.1px), transparent calc(50% + 1.1px)),
+  linear-gradient(to top left, transparent calc(50% - 1.1px), var(--soft) calc(50% - 1.1px), var(--soft) calc(50% + 1.1px), transparent calc(50% + 1.1px));
+  display:flex;align-items:flex-end;justify-content:center}
+.ph span{font-size:13px;color:var(--muted);background:var(--card);padding:1px 7px;margin-bottom:7px;border-radius:6px}
+.map{position:relative;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:
+  repeating-linear-gradient(40deg, transparent 0 13px, rgba(42,39,36,.06) 13px 14px),
+  repeating-linear-gradient(-50deg, transparent 0 17px, rgba(42,39,36,.06) 17px 18px)}
+
+/* ring (calorie) */
+.ring{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:conic-gradient(var(--accent) calc(var(--p,72)*1%), #e7e1d4 0);position:relative}
+.ring::after{content:'';position:absolute;inset:11px;border-radius:50%;background:var(--card);border:2px solid var(--line)}
+.ring .rv{position:relative;z-index:1;text-align:center;font-size:14px;line-height:1.05}
+.ring .rv b{font-size:19px}
+
+/* bars */
+.bars{display:flex;align-items:flex-end;gap:5px;height:46px}
+.bars i{flex:1;background:var(--ink);border-radius:3px 3px 0 0;display:block}
+.pbar{height:10px;border:2px solid var(--line);border-radius:120px;overflow:hidden;background:#fff}
+.pbar i{display:block;height:100%;background:var(--accent)}
+.stack{display:flex;height:14px;border:2px solid var(--line);border-radius:120px;overflow:hidden}
+.stack i{display:block}
+
+/* annotations */
+.note{font-family:'Caveat',cursive;color:var(--accent);font-size:21px;line-height:1.05;font-weight:600}
+.note.t2{color:var(--accent-2)}
+.callout{display:flex;align-items:flex-start;gap:6px;max-width:230px}
+.callout .arr{font-family:'Caveat',cursive;font-size:24px;color:var(--accent)}
+.handlabel{font-family:'Caveat',cursive;font-size:18px;color:var(--muted)}
+
+/* drag affordance */
+.dragdots{position:absolute;top:8px;right:9px;color:var(--soft);letter-spacing:1px;font-size:13px}
+.addtile{border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);min-height:90px;font-size:16px}
+
+svg .ln{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+svg .ln2{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+svg .ln3{fill:none;stroke:var(--accent-2);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 0}
+svg .gd{stroke:var(--soft);stroke-width:1;stroke-dasharray:3 4}
+svg .fillaccent{fill:var(--accent);opacity:.12}
+
+/* ---- shell chrome ---- */
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden;background:#ece8df;background-image:radial-gradient(#cfc8b8 0.9px,transparent 0.9px);background-size:22px 22px}
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:16px;padding:10px 18px;background:var(--card);border-bottom:2.5px solid var(--line);flex-wrap:wrap;z-index:5}
+.brand{display:flex;flex-direction:column;line-height:1.05}
+.brand b{font-size:21px}
+.brand small{color:var(--muted);font-family:'Caveat',cursive;font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font-family:inherit;font-size:16px;border:2px solid var(--line);background:var(--card);border-radius:120px 14px 110px 14px/14px 110px 14px 120px;padding:5px 14px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.tab small{font-size:12px;color:var(--muted)}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--ink)}
+.tab.on small{color:rgba(255,255,255,.85)}
+.tab.data{border-style:dashed}
+.spacer{margin-left:auto}
+.swatches{display:flex;align-items:center;gap:7px}
+.swatches .legend{font-family:'Caveat',cursive;font-size:16px;color:var(--muted)}
+.swatches .sw{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
+.swatches .sw.on{outline:2px solid var(--ink);outline-offset:2px}
+#stage{flex:1 1 auto;overflow:auto}
+.panel{display:none}
+.panel.on{display:block}
+@media(max-width:720px){.brand small,.swatches .legend{display:none}.tab small{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><b>Progress Tracker</b><small>low-fi wireframes · 4 directions + the data layer</small></div>
+  <div class="tabs" id="tabs">
+<button class="tab on" data-key="0">A<small>Bento</small></button>
+<button class="tab" data-key="1">B<small>Trends</small></button>
+<button class="tab" data-key="2">C<small>Journal</small></button>
+<button class="tab" data-key="3">D<small>Photos</small></button>
+<button class="tab data" data-key="4">+<small>Connect</small></button>
+  </div>
+  <div class="spacer"></div>
+  <div class="swatches" id="swatches" title="accent color">
+    <span class="legend">accent →</span>
+    <span class="sw on" data-c="#e8643c" style="background:#e8643c"></span>
+    <span class="sw" data-c="#2f6f4f" style="background:#2f6f4f"></span>
+    <span class="sw" data-c="#3559a8" style="background:#3559a8"></span>
+    <span class="sw" data-c="#8a3fb0" style="background:#8a3fb0"></span>
+    <span class="sw" data-c="#222020" style="background:#222020"></span>
+  </div>
+</div>
+<div id="stage">
+
+<section class="panel on" data-key="0">
+
+<div class="canvas">
+  <div class="dir-head">
+    <h1>A · Bento Board</h1>
+    <p>A customizable wall of cards. Everything at a glance; drag, resize, add or hide any metric. Best if you want one clean home that you make your own.</p>
+  </div>
+  <div class="tagrow">
+    <span class="tag on">Glanceable</span>
+    <span class="tag on">Fully customizable</span>
+    <span class="tag">Great on a wall / iPad</span>
+    <span class="tag">Less depth per metric</span>
+  </div>
+
+  <div class="stage">
+    <!-- DESKTOP -->
+    <div class="frame frame--desktop">
+      <div class="winbar"><i></i><i></i><i></i><span class="wtitle">my-tracker · home</span></div>
+      <div class="row" style="gap:0">
+        <!-- left rail -->
+        <div class="lrail" style="border-right:2px solid var(--line);width:62px">
+          <div class="ic on">▦</div>
+          <div class="ic">📈</div>
+          <div class="ic">📓</div>
+          <div class="ic">📷</div>
+          <div class="ic">🔌</div>
+          <div class="ic" style="margin-top:auto">⚙</div>
+        </div>
+        <!-- main -->
+        <div class="grow" style="padding:16px 18px">
+          <div class="row between center wrap gap8" style="margin-bottom:14px">
+            <div class="row center gap8">
+              <span class="big" style="font-size:24px;white-space:nowrap">Good morning, Alex</span>
+              <span class="handlabel">· Sat 31 May</span>
+            </div>
+            <div class="row center gap8">
+              <span class="seg"><span>1W</span><span class="on">1M</span><span>3M</span><span>1Y</span></span>
+              <span class="btn">＋ Add data</span>
+              <span class="btn fill">⚙ Customize</span>
+            </div>
+          </div>
+
+          <!-- bento grid -->
+          <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+            <!-- weight (wide) -->
+            <div class="card" style="grid-column:span 2">
+              <span class="dragdots">⠿</span>
+              <div class="k">Weight</div>
+              <div class="row center gap8" style="align-items:flex-end">
+                <span class="big">78.4<span style="font-size:18px">kg</span></span>
+                <span class="down">▼ 1.2 / mo</span>
+              </div>
+              <svg viewBox="0 0 320 70" width="100%" height="64" preserveAspectRatio="none">
+                <line class="gd" x1="0" y1="20" x2="320" y2="20"/><line class="gd" x1="0" y1="48" x2="320" y2="48"/>
+                <polyline class="ln2" points="4,18 44,24 84,20 124,30 164,34 204,40 244,38 284,48 316,52"/>
+                <line class="ln3" x1="0" y1="58" x2="320" y2="58"/>
+              </svg>
+              <div class="row between"><span class="dim" style="font-size:13px">goal 74kg</span><span class="dim" style="font-size:13px">··· target line</span></div>
+            </div>
+            <!-- calories ring -->
+            <div class="card">
+              <span class="dragdots">⠿</span>
+              <div class="k">Calories</div>
+              <div class="row center gap8">
+                <div class="ring" style="--p:78"><div class="rv"><b>1,840</b><br>/2,200</div></div>
+                <div class="col gap6" style="font-size:13px">
+                  <span><b>P</b> 120g</span><span><b>C</b> 180g</span><span><b>F</b> 60g</span>
+                </div>
+              </div>
+            </div>
+            <!-- steps -->
+            <div class="card">
+              <span class="dragdots">⠿</span>
+              <div class="k">Steps</div>
+              <div class="big" style="font-size:26px">9,420</div>
+              <div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:70%"></i></div>
+            </div>
+
+            <!-- activity / strava (wide) -->
+            <div class="card alt" style="grid-column:span 2">
+              <span class="dragdots">⠿</span>
+              <div class="row between center"><div class="k">Latest activity · Strava</div><span class="chip"><span class="dot"></span>auto-synced</span></div>
+              <div class="row gap8" style="margin-top:6px">
+                <div class="map" style="width:150px;height:78px"></div>
+                <div class="col gap6">
+                  <span class="b" style="font-size:18px">Morning Run</span>
+                  <div class="row gap16"><span><b>8.2</b> km</span><span><b>4:58</b> /km</span><span><b>148</b> bpm</span></div>
+                  <span class="dim" style="font-size:13px">today · 06:14</span>
+                </div>
+              </div>
+            </div>
+            <!-- sleep -->
+            <div class="card">
+              <span class="dragdots">⠿</span>
+              <div class="k">Sleep</div>
+              <div class="big" style="font-size:26px">7h 12m</div>
+              <div class="stack" style="margin-top:6px"><i style="width:22%;background:#2a2724"></i><i style="width:38%;background:var(--accent-2)"></i><i style="width:25%;background:var(--accent)"></i><i style="width:15%;background:#cfc8ba"></i></div>
+            </div>
+            <!-- hrv -->
+            <div class="card">
+              <span class="dragdots">⠿</span>
+              <div class="k">HRV</div>
+              <div class="big" style="font-size:26px">62<span style="font-size:15px">ms</span></div>
+              <svg viewBox="0 0 130 34" width="100%" height="30"><polyline class="ln2" points="2,24 20,12 38,20 56,8 74,18 92,10 110,16 128,9"/></svg>
+            </div>
+
+            <!-- progress photo -->
+            <div class="card">
+              <span class="dragdots">⠿</span>
+              <div class="k">Progress photo</div>
+              <div class="ph" style="height:88px"><span>latest · 28 May</span></div>
+              <div class="btn ghost" style="margin-top:8px;width:100%;justify-content:center">compare ↔</div>
+            </div>
+            <!-- resting HR -->
+            <div class="card">
+              <span class="dragdots">⠿</span>
+              <div class="k">Resting HR</div>
+              <div class="big" style="font-size:26px">54<span style="font-size:15px">bpm</span></div>
+              <svg viewBox="0 0 130 34" width="100%" height="30"><polyline class="ln" points="2,18 22,20 42,16 62,22 82,17 102,21 128,15"/></svg>
+            </div>
+            <!-- waist -->
+            <div class="card">
+              <span class="dragdots">⠿</span>
+              <div class="k">Waist</div>
+              <div class="big" style="font-size:26px">84<span style="font-size:15px">cm</span></div>
+              <span class="down" style="font-size:14px">▼ 3cm since Jan</span>
+            </div>
+            <!-- add -->
+            <div class="addtile">＋ add any metric</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- annotations + phone -->
+    <div class="col" style="width:330px;gap:26px">
+      <div class="callout"><span class="arr">↖</span><span class="note">Every card is drag-to-move &amp; resize. Hide what you don't care about.</span></div>
+
+      <div class="frame frame--phone">
+        <div class="statusbar"><span>9:41</span><span>▮▮▮ 🔋</span></div>
+        <div style="padding:4px 12px 0">
+          <div class="row between center"><span class="big" style="font-size:21px">Home</span><span class="btn" style="padding:3px 10px">⚙</span></div>
+          <div class="col" style="gap:10px;margin-top:10px">
+            <div class="card"><div class="k">Weight</div><div class="row between center"><span class="big" style="font-size:26px">78.4kg</span><svg viewBox="0 0 90 30" width="90" height="28"><polyline class="ln2" points="2,8 24,12 46,16 68,22 88,24"/></svg></div></div>
+            <div class="card"><div class="row between center"><div><div class="k">Calories</div><span class="b">1,840 / 2,200</span></div><div class="ring" style="--p:78;width:54px;height:54px"><div class="rv" style="font-size:10px"><b>84%</b></div></div></div></div>
+            <div class="card alt"><div class="k">Strava · Morning Run</div><div class="row between center"><span class="b">8.2 km</span><span class="dim">4:58/km</span></div></div>
+            <div class="row gap8">
+              <div class="card grow"><div class="k">Sleep</div><span class="b">7h12</span></div>
+              <div class="card grow"><div class="k">HRV</div><span class="b">62ms</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tabbar" style="margin-top:12px">
+          <span class="ti on"><b>▦</b>Home</span><span class="ti"><b>📈</b>Trends</span><span class="ti"><b>＋</b>Log</span><span class="ti"><b>📷</b>Photos</span><span class="ti"><b>⚙</b>More</span>
+        </div>
+      </div>
+      <div class="callout"><span class="arr">↑</span><span class="note t2">Same cards reflow to one column on phone.</span></div>
+    </div>
+  </div>
+</div>
+
+</section>
+
+<section class="panel" data-key="1">
+
+<div class="canvas">
+  <div class="dir-head">
+    <h1>B · Trends Studio</h1>
+    <p>The graph is the hero. Overlay any metrics to spot correlations (calories vs weight, sleep vs HRV), scrub time ranges, and read auto-insights. Best if you love digging into the data.</p>
+  </div>
+  <div class="tagrow">
+    <span class="tag on">Overlay &amp; correlate</span>
+    <span class="tag on">Deep analysis</span>
+    <span class="tag">Goal vs target bands</span>
+    <span class="tag">Heavier / more clicks</span>
+  </div>
+
+  <div class="stage">
+    <!-- DESKTOP -->
+    <div class="frame frame--desktop">
+      <div class="winbar"><i></i><i></i><i></i><span class="wtitle">my-tracker · trends</span></div>
+      <div class="row" style="gap:0">
+        <!-- metric picker rail -->
+        <div style="width:196px;border-right:2px solid var(--line);padding:14px 12px">
+          <div class="k" style="margin-bottom:8px">Metrics — tap to overlay</div>
+          <div class="col gap8">
+            <span class="chip on"><span class="dot"></span>Weight</span>
+            <span class="chip on"><span class="dot" style="background:var(--accent-2)"></span>Calories</span>
+            <span class="chip"><span class="dot" style="background:#000"></span>Sleep</span>
+            <span class="chip"><span class="dot" style="background:#000"></span>HRV</span>
+            <span class="chip"><span class="dot" style="background:#000"></span>Steps</span>
+            <span class="chip"><span class="dot" style="background:#000"></span>Resting HR</span>
+            <span class="chip"><span class="dot" style="background:#000"></span>Activity load</span>
+            <span class="chip"><span class="dot" style="background:#000"></span>Waist</span>
+          </div>
+          <div class="btn ghost" style="margin-top:12px;width:100%;justify-content:center">＋ custom metric</div>
+        </div>
+        <!-- chart area -->
+        <div class="grow" style="padding:14px 16px">
+          <div class="row between center" style="margin-bottom:10px">
+            <div class="row center gap8">
+              <span class="chip on"><span class="dot"></span>Weight</span>
+              <span style="font-size:14px">vs</span>
+              <span class="chip on"><span class="dot" style="background:var(--accent-2)"></span>Calories</span>
+            </div>
+            <span class="seg"><span>1W</span><span>1M</span><span class="on">3M</span><span>6M</span><span>1Y</span><span>All</span></span>
+          </div>
+
+          <!-- big dual-axis chart -->
+          <div class="card" style="padding:10px">
+            <svg viewBox="0 0 700 270" width="100%" height="280">
+              <!-- grid -->
+              <line class="gd" x1="40" y1="30" x2="680" y2="30"/>
+              <line class="gd" x1="40" y1="90" x2="680" y2="90"/>
+              <line class="gd" x1="40" y1="150" x2="680" y2="150"/>
+              <line class="gd" x1="40" y1="210" x2="680" y2="210"/>
+              <line class="ln" x1="40" y1="20" x2="40" y2="240" style="stroke-width:1.6"/>
+              <line class="ln" x1="40" y1="240" x2="680" y2="240" style="stroke-width:1.6"/>
+              <!-- goal band -->
+              <rect x="40" y="150" width="640" height="40" class="fillaccent"/>
+              <text x="640" y="146" font-size="12" fill="var(--muted)" font-family="Caveat">goal zone</text>
+              <!-- weight line (accent) -->
+              <polyline class="ln2" points="40,70 120,84 200,78 280,96 360,104 440,120 520,128 600,150 680,160"/>
+              <!-- calories line (teal, jagged) -->
+              <polyline class="ln3" points="40,150 90,120 140,165 190,110 240,170 290,135 340,180 390,128 440,175 490,140 540,185 590,150 640,168 680,155" style="stroke-dasharray:none;opacity:.85"/>
+              <!-- annotation marker -->
+              <line class="gd" x1="360" y1="20" x2="360" y2="240" style="stroke:var(--accent);stroke-dasharray:2 3"/>
+              <circle cx="360" cy="104" r="4" fill="var(--accent)"/>
+            </svg>
+            <div class="row between" style="font-size:12px;color:var(--muted);padding:0 6px">
+              <span>Mar</span><span>Apr</span><span>May</span><span>now</span>
+            </div>
+          </div>
+
+          <!-- small multiples -->
+          <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:12px">
+            <div class="card" style="padding:9px"><div class="k">Sleep</div><svg viewBox="0 0 120 34" width="100%" height="30"><polyline class="ln" points="2,20 22,12 42,22 62,10 82,18 102,14 118,20"/></svg></div>
+            <div class="card" style="padding:9px"><div class="k">HRV</div><svg viewBox="0 0 120 34" width="100%" height="30"><polyline class="ln" points="2,24 22,14 42,20 62,8 82,16 102,12 118,9"/></svg></div>
+            <div class="card" style="padding:9px"><div class="k">Steps</div><div class="bars" style="height:30px"><i style="height:50%"></i><i style="height:80%"></i><i style="height:60%"></i><i style="height:90%"></i><i style="height:70%"></i></div></div>
+            <div class="card" style="padding:9px"><div class="k">Rest HR</div><svg viewBox="0 0 120 34" width="100%" height="30"><polyline class="ln" points="2,16 22,18 42,14 62,20 82,15 102,19 118,13"/></svg></div>
+          </div>
+        </div>
+        <!-- insights -->
+        <div style="width:210px;border-left:2px solid var(--line);padding:14px 12px">
+          <div class="k" style="margin-bottom:8px">Auto insights</div>
+          <div class="col gap8">
+            <div class="card" style="padding:9px"><span class="note" style="font-size:18px">Weight ↓ 2.1kg in 30d</span><div class="dim" style="font-size:13px">on track for 74kg by Aug</div></div>
+            <div class="card" style="padding:9px"><span class="note t2" style="font-size:18px">Lower cals → next-day weight dips</span><div class="dim" style="font-size:13px">r = −0.62</div></div>
+            <div class="card" style="padding:9px"><span class="b">Weekly summary</span><div class="dim" style="font-size:13px">avg 1,910 kcal · 8.6k steps · 7h05 sleep</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- phone + notes -->
+    <div class="col" style="width:330px;gap:26px">
+      <div class="callout"><span class="arr">↖</span><span class="note">Tap two metrics → instantly overlaid on one chart.</span></div>
+      <div class="frame frame--phone">
+        <div class="statusbar"><span>9:41</span><span>▮▮▮ 🔋</span></div>
+        <div style="padding:4px 12px 0">
+          <span class="big" style="font-size:21px">Trends</span>
+          <div class="row gap6 wrap" style="margin:10px 0">
+            <span class="chip on"><span class="dot"></span>Weight</span>
+            <span class="chip on"><span class="dot" style="background:var(--accent-2)"></span>Calories</span>
+            <span class="chip"><span class="dot" style="background:#000"></span>Sleep</span>
+            <span class="chip">＋</span>
+          </div>
+          <div class="card" style="padding:8px">
+            <svg viewBox="0 0 280 150" width="100%" height="150">
+              <line class="gd" x1="0" y1="50" x2="280" y2="50"/><line class="gd" x1="0" y1="100" x2="280" y2="100"/>
+              <polyline class="ln2" points="6,40 60,52 120,60 180,76 240,86 276,96"/>
+              <polyline class="ln3" points="6,96 46,70 86,104 126,74 166,108 206,82 246,110 276,92" style="stroke-dasharray:none;opacity:.85"/>
+            </svg>
+          </div>
+          <div class="seg" style="margin-top:10px"><span>1M</span><span class="on">3M</span><span>1Y</span><span>All</span></div>
+          <div class="card" style="margin-top:10px;padding:9px"><span class="note">↓ 2.1kg this month</span></div>
+        </div>
+        <div class="tabbar" style="margin-top:12px"><span class="ti"><b>▦</b>Home</span><span class="ti on"><b>📈</b>Trends</span><span class="ti"><b>＋</b>Log</span><span class="ti"><b>📷</b>Photos</span><span class="ti"><b>⚙</b>More</span></div>
+      </div>
+      <div class="callout"><span class="arr">↑</span><span class="note t2">Insights written in plain words, not just numbers.</span></div>
+    </div>
+  </div>
+</div>
+
+</section>
+
+<section class="panel" data-key="2">
+
+<div class="canvas">
+  <div class="dir-head">
+    <h1>C · Daily Journal</h1>
+    <p>A logging habit first, dashboards second. Each day is a card you fill in — weight, food, mood, photo — with synced data (Strava, sleep) dropping in automatically. Streaks keep you honest. Best if the daily ritual matters most.</p>
+  </div>
+  <div class="tagrow">
+    <span class="tag on">Fast daily logging</span>
+    <span class="tag on">Streaks &amp; habit</span>
+    <span class="tag">Mixes manual + auto data</span>
+    <span class="tag">Trends are secondary</span>
+  </div>
+
+  <div class="stage">
+    <!-- DESKTOP -->
+    <div class="frame frame--desktop">
+      <div class="winbar"><i></i><i></i><i></i><span class="wtitle">my-tracker · journal</span></div>
+      <div class="row" style="gap:0">
+        <!-- calendar / streak rail -->
+        <div style="width:210px;border-right:2px solid var(--line);padding:14px 12px">
+          <div class="card center-t" style="padding:10px;margin-bottom:12px"><span class="note" style="font-size:26px">🔥 18 day streak</span></div>
+          <div class="k" style="margin-bottom:6px">May 2026</div>
+          <div class="grid" style="grid-template-columns:repeat(7,1fr);gap:4px;font-size:12px;text-align:center">
+            <span class="dim">M</span><span class="dim">T</span><span class="dim">W</span><span class="dim">T</span><span class="dim">F</span><span class="dim">S</span><span class="dim">S</span>
+            <span>·</span><span>·</span><span>·</span><span>1</span><span>2</span><span>3</span><span>4</span>
+            <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
+            <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+            <span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span>
+            <span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span style="background:var(--accent);color:#fff;border-radius:50%">31</span><span></span>
+          </div>
+          <div class="dim" style="font-size:13px;margin-top:8px">● logged ○ missed</div>
+        </div>
+        <!-- timeline -->
+        <div class="grow" style="padding:14px 18px;background:linear-gradient(transparent,transparent)">
+          <div class="row between center" style="margin-bottom:12px">
+            <span class="big" style="font-size:22px">Your days</span>
+            <span class="btn fill">＋ Log today</span>
+          </div>
+
+          <!-- TODAY card (expanded) -->
+          <div class="card alt" style="margin-bottom:14px">
+            <div class="row between center"><span class="b" style="font-size:19px">Today · Sat 31 May</span><span class="chip"><span class="dot"></span>3 auto-synced</span></div>
+            <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:10px">
+              <div class="field">Weight <span class="b">78.4 kg</span></div>
+              <div class="field">Calories <span class="b">1,840 ⌨</span></div>
+              <div class="field">Mood <span>😀 great</span></div>
+              <div class="field">Sleep <span class="b">7h12 ·auto</span></div>
+              <div class="field">Steps <span class="b">9,420 ·auto</span></div>
+              <div class="field">Energy <span>▮▮▮▮▯</span></div>
+            </div>
+            <div class="row gap8" style="margin-top:10px">
+              <div class="map" style="width:120px;height:64px"></div>
+              <div class="col gap6 grow">
+                <span class="b">Strava · Morning Run — 8.2km</span>
+                <span class="dim" style="font-size:13px">pulled in automatically at 06:40</span>
+                <div class="ph" style="height:38px;width:120px"><span>＋ add photo</span></div>
+              </div>
+            </div>
+            <div class="field" style="margin-top:10px;justify-content:flex-start;color:var(--muted)">📝 note — "legs felt heavy but pushed through…"</div>
+          </div>
+
+          <!-- previous day (collapsed) -->
+          <div class="card" style="margin-bottom:10px">
+            <div class="row between center"><span class="b">Fri 30 May</span><span class="dim" style="font-size:13px">tap to expand</span></div>
+            <div class="row gap16" style="margin-top:4px;font-size:15px"><span>⚖ 78.6</span><span>🍽 2,050</span><span>😐 ok</span><span>🏃 Rest</span><span>😴 6h50</span></div>
+          </div>
+          <div class="card" style="margin-bottom:10px">
+            <div class="row between center"><span class="b">Thu 29 May</span><span class="dim" style="font-size:13px">tap to expand</span></div>
+            <div class="row gap16" style="margin-top:4px;font-size:15px"><span>⚖ 78.9</span><span>🍽 1,920</span><span>😀 good</span><span>🚴 Ride 24km</span><span>😴 7h30</span></div>
+          </div>
+          <div class="card" style="opacity:.7">
+            <div class="row between center"><span class="b">Wed 28 May</span><span class="chip" style="font-size:12px">📷 photo day</span></div>
+            <div class="row gap16" style="margin-top:4px;font-size:15px"><span>⚖ 79.1</span><span>🍽 2,180</span><span>🙂 fine</span><span>🏊 Swim</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- phone + notes -->
+    <div class="col" style="width:330px;gap:26px">
+      <div class="callout"><span class="arr">↖</span><span class="note">Synced data (sleep, runs) auto-fills — you only type what's manual.</span></div>
+      <div class="frame frame--phone">
+        <div class="statusbar"><span>9:41</span><span>▮▮▮ 🔋</span></div>
+        <div style="padding:4px 12px 0">
+          <div class="row between center"><span class="big" style="font-size:21px">Today</span><span class="note" style="font-size:18px">🔥18</span></div>
+          <div class="col" style="gap:9px;margin-top:10px">
+            <div class="field">Weight <span class="b">78.4 kg ⌨</span></div>
+            <div class="field">Calories <span class="b">1,840 ⌨</span></div>
+            <div class="field">Mood <span>😀 😐 😟</span></div>
+            <div class="card" style="padding:8px"><span class="b">Strava · Run 8.2km</span><div class="dim" style="font-size:12px">auto</div></div>
+            <div class="ph" style="height:60px"><span>＋ progress photo</span></div>
+          </div>
+          <div class="btn fill" style="width:100%;justify-content:center;margin-top:12px">Save day ✓</div>
+        </div>
+        <div class="tabbar" style="margin-top:12px"><span class="ti"><b>▦</b>Home</span><span class="ti"><b>📈</b>Trends</span><span class="ti on"><b>＋</b>Log</span><span class="ti"><b>📷</b>Photos</span><span class="ti"><b>⚙</b>More</span></div>
+      </div>
+      <div class="callout"><span class="arr">↑</span><span class="note t2">One-thumb logging in under 20 seconds.</span></div>
+    </div>
+  </div>
+</div>
+
+</section>
+
+<section class="panel" data-key="3">
+
+<div class="canvas">
+  <div class="dir-head">
+    <h1>D · Transformation</h1>
+    <p>Progress photos are the spine; numbers ride along underneath. Big before/after compare, a photo timeline aligned with your weight line, and a guided capture that ghosts your last shot so poses line up. Best if seeing the change keeps you going.</p>
+  </div>
+  <div class="tagrow">
+    <span class="tag on">Visual motivation</span>
+    <span class="tag on">Before / after compare</span>
+    <span class="tag">Photo + weight aligned</span>
+    <span class="tag">Needs you to take photos</span>
+  </div>
+
+  <div class="stage">
+    <!-- DESKTOP -->
+    <div class="frame frame--desktop">
+      <div class="winbar"><i></i><i></i><i></i><span class="wtitle">my-tracker · transformation</span></div>
+      <div style="padding:16px 18px">
+        <div class="row between center" style="margin-bottom:12px">
+          <div class="row center gap8"><span class="big" style="font-size:22px">Compare</span><span class="seg"><span class="on">Front</span><span>Side</span><span>Back</span></span></div>
+          <span class="btn fill">📷 Take today's photo</span>
+        </div>
+
+        <div class="row gap16">
+          <!-- before/after compare -->
+          <div class="grow">
+            <div class="card" style="padding:8px;position:relative">
+              <div class="row" style="gap:0">
+                <div class="ph" style="height:300px;flex:1;border-right:0;border-radius:8px 0 0 8px"><span>1 Jan · 86.0 kg</span></div>
+                <div style="width:0;border-left:3px solid var(--accent);position:relative">
+                  <div style="position:absolute;top:50%;left:-13px;width:26px;height:26px;border:2px solid var(--line);border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center">↔</div>
+                </div>
+                <div class="ph" style="height:300px;flex:1;border-left:0;border-radius:0 8px 8px 0"><span>28 May · 78.4 kg</span></div>
+              </div>
+            </div>
+            <div class="row between center" style="margin-top:8px">
+              <span class="handlabel">drag the line to wipe between dates</span>
+              <span class="note">−7.6 kg · 19 weeks</span>
+            </div>
+          </div>
+          <!-- side stats -->
+          <div style="width:200px">
+            <div class="k" style="margin-bottom:8px">Measurements</div>
+            <div class="col gap8">
+              <div class="field">Waist <span class="b">84 <span class="down" style="font-size:13px">▼6</span></span></div>
+              <div class="field">Chest <span class="b">102 <span class="down" style="font-size:13px">▼2</span></span></div>
+              <div class="field">Arm <span class="b">37 <span class="up" style="font-size:13px">▲1</span></span></div>
+              <div class="field">Thigh <span class="b">58 <span class="down" style="font-size:13px">▼3</span></span></div>
+            </div>
+            <div class="card" style="padding:9px;margin-top:12px"><span class="note t2" style="font-size:18px">8 of 12 photos captured front-on ✓</span></div>
+          </div>
+        </div>
+
+        <!-- timeline strip aligned with weight -->
+        <div class="card" style="margin-top:14px;padding:10px">
+          <div class="k" style="margin-bottom:6px">Photo timeline · weight line</div>
+          <div class="row gap6" style="align-items:flex-end">
+            <div class="ph" style="height:54px;width:42px"><span style="display:none"></span></div>
+            <div class="ph" style="height:54px;width:42px"></div>
+            <div class="ph" style="height:54px;width:42px"></div>
+            <div class="ph" style="height:54px;width:42px"></div>
+            <div class="ph" style="height:54px;width:42px"></div>
+            <div class="ph" style="height:54px;width:42px"></div>
+            <div class="ph" style="height:54px;width:42px;border-color:var(--accent)"></div>
+          </div>
+          <svg viewBox="0 0 360 50" width="100%" height="46" preserveAspectRatio="none" style="margin-top:4px">
+            <polyline class="ln2" points="20,8 75,14 130,18 185,26 240,30 295,38 345,44"/>
+          </svg>
+          <div class="row between" style="font-size:12px;color:var(--muted)"><span>Jan 86.0</span><span>Mar 82.1</span><span>now 78.4</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- phone + notes -->
+    <div class="col" style="width:330px;gap:24px">
+      <div class="callout"><span class="arr">↖</span><span class="note">Slider wipes between any two dates — instant before/after.</span></div>
+      <div class="frame frame--phone">
+        <div class="statusbar"><span>9:41</span><span>▮▮▮ 🔋</span></div>
+        <div style="padding:4px 12px 0">
+          <span class="big" style="font-size:21px">Capture</span>
+          <div class="ph" style="height:280px;margin-top:10px;border-color:var(--accent);position:relative">
+            <span>camera · ghost overlay of last shot</span>
+            <div style="position:absolute;inset:18px;border:2px dashed var(--accent);border-radius:80px 80px 40px 40px;opacity:.5"></div>
+          </div>
+          <div class="row between center" style="margin-top:10px">
+            <span class="handlabel">line up with the ghost</span>
+            <span style="width:46px;height:46px;border:3px solid var(--line);border-radius:50%;display:inline-block;background:var(--accent)"></span>
+            <span class="seg"><span class="on">F</span><span>S</span><span>B</span></span>
+          </div>
+        </div>
+        <div class="tabbar" style="margin-top:14px"><span class="ti"><b>▦</b>Home</span><span class="ti"><b>📈</b>Trends</span><span class="ti"><b>＋</b>Log</span><span class="ti on"><b>📷</b>Photos</span><span class="ti"><b>⚙</b>More</span></div>
+      </div>
+      <div class="callout"><span class="arr">↑</span><span class="note t2">Ghost overlay keeps every photo from the same angle.</span></div>
+    </div>
+  </div>
+</div>
+
+</section>
+
+<section class="panel" data-key="4">
+
+<div class="canvas">
+  <div class="dir-head">
+    <h1>＋ Connections &amp; Import</h1>
+    <p>The layer that makes it "work with everything." Three ways in, used by all four directions: auto-sync via API, drop in an export file, or type it. A custom-metric + open-API catch-all means anything can flow in.</p>
+  </div>
+  <div class="tagrow">
+    <span class="tag on">API auto-sync</span>
+    <span class="tag on">File / CSV import</span>
+    <span class="tag on">Manual + custom metrics</span>
+    <span class="tag">Webhook / open API catch-all</span>
+  </div>
+
+  <div class="stage">
+    <div class="frame frame--desktop">
+      <div class="winbar"><i></i><i></i><i></i><span class="wtitle">my-tracker · connections</span></div>
+      <div style="padding:16px 20px">
+
+        <!-- 1 · connect apps -->
+        <div class="row between center"><span class="big" style="font-size:20px">1 · Connect apps <span class="dim" style="font-size:15px">— sync automatically</span></span><span class="chip"><span class="dot"></span>4 connected</span></div>
+        <div class="grid" style="grid-template-columns:repeat(4,1fr);margin:10px 0 22px">
+          <div class="card row between center" style="padding:9px 11px"><span class="b">⌚ Strava</span><span class="chip on" style="font-size:12px">✓ synced</span></div>
+          <div class="card row between center" style="padding:9px 11px"><span class="b">🍎 Apple Health</span><span class="chip on" style="font-size:12px">✓ synced</span></div>
+          <div class="card row between center" style="padding:9px 11px"><span class="b">💍 Oura</span><span class="chip on" style="font-size:12px">✓ synced</span></div>
+          <div class="card row between center" style="padding:9px 11px"><span class="b">🍴 MyFitnessPal</span><span class="chip on" style="font-size:12px">✓ synced</span></div>
+          <div class="card row between center" style="padding:9px 11px"><span class="b">🏃 Garmin</span><span class="btn" style="padding:2px 10px;font-size:13px">connect</span></div>
+          <div class="card row between center" style="padding:9px 11px"><span class="b">⌚ Fitbit</span><span class="btn" style="padding:2px 10px;font-size:13px">connect</span></div>
+          <div class="card row between center" style="padding:9px 11px"><span class="b">🟣 Whoop</span><span class="btn" style="padding:2px 10px;font-size:13px">connect</span></div>
+          <div class="card row between center" style="padding:9px 11px"><span class="b">⚖ Withings</span><span class="btn" style="padding:2px 10px;font-size:13px">connect</span></div>
+          <div class="card row between center" style="padding:9px 11px"><span class="b">📗 Cronometer</span><span class="btn" style="padding:2px 10px;font-size:13px">connect</span></div>
+          <div class="card row between center" style="padding:9px 11px"><span class="b">🟢 Google Fit</span><span class="btn" style="padding:2px 10px;font-size:13px">connect</span></div>
+          <div class="card row between center" style="padding:9px 11px"><span class="b">⚖ Renpho</span><span class="btn" style="padding:2px 10px;font-size:13px">connect</span></div>
+          <div class="addtile" style="min-height:0;padding:9px">＋ request a source</div>
+        </div>
+
+        <div class="row gap16">
+          <!-- 2 · upload files -->
+          <div class="grow">
+            <span class="big" style="font-size:20px">2 · Upload a file</span>
+            <div class="card" style="border-style:dashed;border-radius:14px;text-align:center;padding:22px;margin-top:10px">
+              <div class="note" style="font-size:24px">⤓ drag export here</div>
+              <div class="dim" style="font-size:14px;margin-top:4px">Strava .zip / .gpx · Apple Health export.xml · MyFitnessPal .csv · any .csv</div>
+            </div>
+            <!-- mapping preview -->
+            <div class="card" style="margin-top:10px;padding:10px">
+              <div class="k" style="margin-bottom:6px">Column mapping · we guess, you confirm</div>
+              <div class="col gap6" style="font-size:14px">
+                <div class="field"><span>"Date"</span><span>→ <span class="b">Date ✓</span></span></div>
+                <div class="field"><span>"Distance (km)"</span><span>→ <span class="b">Activity · distance ✓</span></span></div>
+                <div class="field"><span>"Energy (kcal)"</span><span>→ <span class="b">Calories ✓</span></span></div>
+                <div class="field" style="color:var(--muted)"><span>"Avg HR"</span><span>→ choose… ▾</span></div>
+              </div>
+              <div class="btn fill" style="margin-top:10px">Import 248 rows</div>
+            </div>
+          </div>
+
+          <!-- 3 · manual + custom -->
+          <div style="width:320px">
+            <span class="big" style="font-size:20px">3 · Manual &amp; custom</span>
+            <div class="card" style="margin-top:10px;padding:11px">
+              <div class="k">Quick add</div>
+              <div class="col gap8" style="margin-top:6px">
+                <div class="field">Weight <span class="dim">kg ⌨</span></div>
+                <div class="field">Mood <span>😀 😐 😟</span></div>
+                <div class="field">Note <span class="dim">⌨</span></div>
+              </div>
+            </div>
+            <div class="card alt" style="margin-top:10px;padding:11px">
+              <div class="k">＋ Create custom metric</div>
+              <div class="col gap8" style="margin-top:6px">
+                <div class="field">Name <span class="dim">e.g. "VO₂ max"</span></div>
+                <div class="row gap8">
+                  <div class="field grow">Unit <span class="dim">ml/kg</span></div>
+                  <div class="field grow">Type <span class="dim">number ▾</span></div>
+                </div>
+                <div class="btn" style="justify-content:center">Add to my metrics</div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:10px;padding:11px;border-style:dashed">
+              <span class="note t2" style="font-size:17px">Power users:</span>
+              <div class="dim" style="font-size:14px">Open REST API + webhook + IFTTT/Shortcuts → push from anything.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col" style="width:300px;gap:24px">
+      <div class="callout"><span class="arr">↖</span><span class="note">Connect once → data flows in daily on its own.</span></div>
+      <div class="callout"><span class="arr">←</span><span class="note t2">No integration? A plain CSV or the open API still gets it in. Truly anything.</span></div>
+      <div class="card" style="padding:11px"><span class="b">Why three ways?</span><div class="dim" style="font-size:14px;margin-top:4px">APIs cover the big apps, files cover the rest, manual covers the gaps — so no metric is ever locked out.</div></div>
+    </div>
+  </div>
+</div>
+
+</section>
+
+</div>
+<script>
+  const stage=document.getElementById('stage');
+  const tabs=[...document.querySelectorAll('.tab')];
+  const panels=[...document.querySelectorAll('.panel')];
+  let accent=localStorage.getItem('pt_accent')||'#e8643c';
+  document.documentElement.style.setProperty('--accent',accent);
+
+  function showKey(k){
+    tabs.forEach(t=>t.classList.toggle('on',t.dataset.key===k));
+    panels.forEach(p=>p.classList.toggle('on',p.dataset.key===k));
+    stage.scrollTop=0;
+    localStorage.setItem('pt_tab',k);
+  }
+  const savedTab=localStorage.getItem('pt_tab');
+  if(savedTab && panels.some(p=>p.dataset.key===savedTab)) showKey(savedTab);
+
+  document.getElementById('tabs').addEventListener('click',e=>{
+    const t=e.target.closest('.tab'); if(!t) return; showKey(t.dataset.key);
+  });
+
+  const sws=[...document.querySelectorAll('.sw')];
+  sws.forEach(s=>s.classList.toggle('on',s.dataset.c===accent));
+  document.getElementById('swatches').addEventListener('click',e=>{
+    const s=e.target.closest('.sw'); if(!s) return;
+    accent=s.dataset.c; localStorage.setItem('pt_accent',accent);
+    document.documentElement.style.setProperty('--accent',accent);
+    sws.forEach(x=>x.classList.toggle('on',x===s));
+  });
+</script>
+</body>
+</html>
